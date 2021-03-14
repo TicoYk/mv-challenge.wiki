@@ -16,9 +16,11 @@ Relatórios
 Podem se encontradas as imagens aqui: <a href="https://drive.google.com/drive/u/0/folders/1jPher8eL9-vPvWWj02n7euOqtMPGwFb3"> Imagens </a>
 
 Função ORACLE
-`CREATE OR REPLACE FUNCTION subtrairData(minhaData in DATE, diferencaDia in number)
+`<pre>
+CREATE OR REPLACE FUNCTION subtrairData(minhaData in DATE, diferencaDia in number)
 return DATE
 AS
 begin
     return minhaData - NUMTODSINTERVAL(diferencaDia, 'day');
-end;`
+end;
+</pre>`

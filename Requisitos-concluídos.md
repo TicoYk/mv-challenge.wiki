@@ -9,20 +9,20 @@ Crud Conta, Telefone, Endereço
 Transações
 
 `
-public Transacao registrarTransacao(Long contaId, Transacao transacao){
-   Conta contaAtual = this.contaRepository.findById(contaId).get();
-   Double valor = this.creditarXPTO(contaAtual);
-   // Adicionando Taxa a o valor da transação
-   if( transacao.getTipo().equals(TipoTransacao.DESPESA)){
-       transacao.setValor(transacao.getValor() + valor);
-   } else {
-       transacao.setValor(transacao.getValor() - valor);
-   }
+`public Transacao registrarTransacao(Long contaId, Transacao transacao){`
+   `Conta contaAtual = this.contaRepository.findById(contaId).get();`
+   `Double valor = this.creditarXPTO(contaAtual);`
+   `// Adicionando Taxa a o valor da transação`
+   `if( transacao.getTipo().equals(TipoTransacao.DESPESA)){`
+       `transacao.setValor(transacao.getValor() + valor);`
+   `} else {`
+       `transacao.setValor(transacao.getValor() - valor);`
+   `}`
         
-   transacao.setIdentificador("");
-   transacao.setConta(contaAtual);
-   return this.transacaoRepository.save(transacao);
-}
+   `transacao.setIdentificador("");`
+   `transacao.setConta(contaAtual);`
+   `return this.transacaoRepository.save(transacao);`
+`}`
 
 private Double creditarXPTO(Conta conta){
     Integer numeroTransacoes = 

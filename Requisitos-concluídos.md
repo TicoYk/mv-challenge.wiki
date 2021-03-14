@@ -8,44 +8,9 @@ Crud Conta, Telefone, Endereço
 
 Transações
 
-`
-`public Transacao registrarTransacao(Long contaId, Transacao transacao){`
-   `Conta contaAtual = this.contaRepository.findById(contaId).get();`
-   `Double valor = this.creditarXPTO(contaAtual);`
-   `// Adicionando Taxa a o valor da transação`
-   `if( transacao.getTipo().equals(TipoTransacao.DESPESA)){`
-       `transacao.setValor(transacao.getValor() + valor);`
-   `} else {`
-       `transacao.setValor(transacao.getValor() - valor);`
-   `}`
-        
-   `transacao.setIdentificador("");`
-   `transacao.setConta(contaAtual);`
-   `return this.transacaoRepository.save(transacao);`
-`}`
+![](https://ibb.co/bgNX9kp)
+![](https://ibb.co/71WHY95)
 
-private Double creditarXPTO(Conta conta){
-    Integer numeroTransacoes = 
-        this.transacaoRepository.findTransacaoCountByClienteAndDate(
-            conta.getCliente().getId(), 
-            LocalDate.now(), 
-            30
-            );
-    Cliente xpto = this.clienteRepository.findByNome("XPTO");
-    Double valor;
-    Conta contaXPTO = xpto.getContas().get(0);
+Relatórios
 
-    if(numeroTransacoes <= 10) {
-        valor = Double.valueOf(1);
-    } else if(numeroTransacoes <= 20) {
-        valor = Double.valueOf(0.75);
-    } else {
-        valor = Double.valueOf(0.50);
-    }
-    
-    this.transacaoRepository.save(
-        new Transacao(TipoTransacao.RECEITA, valor, contaXPTO, conta.getCliente().getId().toString())
-        );
-    return valor;
-}
-`
+Podem se encontradas as imagens aqui: <a href="https://drive.google.com/drive/u/0/folders/1jPher8eL9-vPvWWj02n7euOqtMPGwFb3"> Imagens </a>

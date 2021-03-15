@@ -23,4 +23,4 @@ end;
 
 6.Execute o comando: <pre>$./mvnw spring-boot:run</pre>
 
-7.Depois de iniciado, poderá acessar pela URL <a href="https://localhost:8080">MV-Challenge</a>
+7.Depois de iniciado, poderá acessar pela URL <a href="http://localhost:8080">MV-Challenge</a>
